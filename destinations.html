@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations (75) — LANKA360</title>
+  <meta name="description" content="Explore 75 verified camping sites, famous temples, and waterfalls across Sri Lanka." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0e1512;
+      --bg-ivory: #f6f3ed;
+      --bg-surface: #ffffff;
+      --text-light: #f4f2ec;
+      --text-light-muted: rgba(244, 242, 236, 0.76);
+      --text-dark: #1a211d;
+      --text-muted: #5a635d;
+      --accent-gold: #c6a76c;
+      --accent-burgundy: #6c4352;
+      --border-subtle: rgba(26, 33, 29, 0.14);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container-max: 1320px;
+      --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 21, 18, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--text-light);
+      padding: 1.05rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand-logo { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; letter-spacing: 0.08em; }
+    .brand-logo span { font-size: 1.15rem; color: var(--accent-gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1.2rem, 2.6vw, 2.5rem); list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; border-bottom-color: var(--accent-gold); }
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+    .saved-count {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-size: 0.6rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+    .mobile-toggle { display: none; flex-direction: column; gap: 5px; width: 26px; background: none; border: none; cursor: pointer; }
+    .mobile-toggle span { display: block; width: 100%; height: 1px; background: var(--text-light); }
+
+    /* Page Hero Banner */
+    .page-hero {
+      position: relative;
+      padding: 5.5rem 0 4rem;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow: hidden;
+    }
+    .page-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+    }
+    .page-hero-inner { position: relative; z-index: 2; }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-bottom: 0.6rem; }
+    .page-title { font-family: var(--font-serif); font-size: clamp(2.6rem, 5.2vw, 4.4rem); font-weight: 400; line-height: 1.05; margin-bottom: 0.85rem; }
+    .page-subtitle { max-width: 620px; font-size: 0.92rem; color: var(--text-light-muted); font-weight: 300; }
+
+    /* Filter Bar */
+    .filter-section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-ivory);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1.8fr repeat(3, 1fr) auto;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .filter-input, .filter-select {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+    .filter-input:focus, .filter-select:focus { border-color: var(--bg-dark); }
+    .clear-btn {
+      padding: 0.82rem 1.25rem;
+      border: 1px solid var(--text-dark);
+      background: transparent;
+      color: var(--text-dark);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+    .clear-btn:hover { background: var(--bg-dark); color: var(--text-light); }
+
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .category-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab-pill {
+      padding: 0.45rem 0.95rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .tab-pill.active { background: var(--bg-dark); color: var(--text-light); border-color: var(--bg-dark); }
+
+    /* Destinations Grid */
+    .catalog-section { padding: 3.5rem 0 5.5rem; }
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem 1.75rem;
+    }
+    .dest-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .dest-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(14, 21, 18, 0.08); }
+    .dest-img-wrap { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #1c2622; }
+    .dest-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .dest-card:hover .dest-img-wrap img { transform: scale(1.05); }
+    .save-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(14, 21, 18, 0.65);
+      color: var(--text-light);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .save-btn.saved { background: var(--accent-gold); color: var(--bg-dark); }
+    .dest-body { padding: 1.35rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .dest-cat { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-burgundy); font-weight: 600; margin-bottom: 0.35rem; }
+    .dest-name { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; line-height: 1.2; margin-bottom: 0.35rem; }
+    .dest-loc { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .dest-desc { font-size: 0.84rem; color: var(--text-muted); font-weight: 300; margin-bottom: 1.25rem; flex: 1; }
+    .dest-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 0.9rem; }
+    .details-link { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; }
+    .details-link:hover { color: var(--accent-burgundy); }
+    .map-mini-link { font-size: 0.7rem; color: var(--text-muted); }
+    .map-mini-link:hover { color: var(--text-dark); text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state h3 { font-family: var(--font-serif); font-size: 2rem; margin-bottom: 0.6rem; }
+
+    /* Footer */
+    .site-footer { background: var(--bg-dark); color: var(--text-light); padding: 3.25rem 0 2rem; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.74rem; color: rgba(244,242,236,0.65); }
+
+    @media (max-width: 1024px) {
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .destinations-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .mobile-toggle { display: flex; z-index: 120; }
+      .filter-grid, .destinations-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">LANKA<span>360</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html" class="active">Destinations</a></li>
+          <li><a href="map.html">Interactive Map</a></li>
+          <li><a href="travel-guide.html">Travel Guide</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="destinations.html?saved=true" class="icon-btn" aria-label="Saved destinations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="saved-count" id="savedCount">0</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg" alt="Sri Lanka highlands" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Complete Directory</span>
+      <h1 class="page-title">75 Destinations Across Sri Lanka</h1>
+      <p class="page-subtitle">Filter 25 camping sites, 25 famous temples, and 25 waterfalls by name, category, district, or province.</p>
+    </div>
+  </section>
+
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-grid">
+        <input type="text" id="searchInput" class="filter-input" placeholder="Search destination by name or district..." aria-label="Search destinations" />
+        <select id="categorySelect" class="filter-select" aria-label="Filter by category">
+          <option value="all">All Categories (75)</option>
+          <option value="camping">Camping Sites (25)</option>
+          <option value="temples">Famous Temples (25)</option>
+          <option value="waterfalls">Waterfalls (25)</option>
+        </select>
+        <select id="districtSelect" class="filter-select" aria-label="Filter by district">
+          <option value="all">All Districts</option>
+        </select>
+        <select id="provinceSelect" class="filter-select" aria-label="Filter by province">
+          <option value="all">All Provinces</option>
+        </select>
+        <button id="clearFiltersBtn" class="clear-btn">Clear</button>
+      </div>
+
+      <div class="filter-meta">
+        <div class="category-tabs">
+          <button class="tab-pill active" data-cat="all">All (75)</button>
+          <button class="tab-pill" data-cat="camping">Camping Sites (25)</button>
+          <button class="tab-pill" data-cat="temples">Famous Temples (25)</button>
+          <button class="tab-pill" data-cat="waterfalls">Waterfalls (25)</button>
+          <button class="tab-pill" data-cat="saved" id="savedTab">Saved</button>
+        </div>
+        <div id="resultsCount">Showing 75 of 75 destinations</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="container">
+      <div class="destinations-grid" id="destinationsGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <h3>No destinations match your filters</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Try clearing your search keyword or selecting another province or category.</p>
+        <button class="clear-btn" onclick="resetFilters()">Reset All Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 LANKA360 — Discover Every Side of Sri Lanka.</span>
+      <span><a href="index.html">Home</a> &middot; <a href="map.html">Map</a> &middot; <a href="travel-guide.html">Travel Guide</a> &middot; <a href="about.html">About</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Complete 75-Destination Database (25 Camping, 25 Temples, 25 Waterfalls)
+    const DESTINATIONS = [
+      // ================= CATEGORY 01 — CAMPING SITES (25) =================
+      { id: 'camp-01', name: 'Knuckles Mountain Range', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy / Matale', province: 'Central', lat: 7.454, lng: 80.785, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg', description: 'Cloud-forest wilderness ridges offering quiet highland camps and misty panoramic viewpoints.' },
+      { id: 'camp-02', name: 'Knuckles Duwili Ella Camping Site', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy', province: 'Central', lat: 7.468, lng: 80.764, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg', description: 'Forest-backed camping ground near the Duwili Ella trailhead in the Knuckles massif.' },
+      { id: 'camp-03', name: 'Horton Plains Campsite 1', category: 'camping', categoryLabel: 'Camping Site', district: 'Nuwara Eliya', province: 'Central', lat: 6.809, lng: 80.802, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Horton_Plains_National_Park,_Sri_Lanka.jpg', description: 'High-altitude montane grassland campsite suited for early hikes to World’s End.' },
+      { id: 'camp-04', name: 'Horton Plains Campsite 2', category: 'camping', categoryLabel: 'Camping Site', district: 'Nuwara Eliya', province: 'Central', lat: 6.814, lng: 80.811, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Horton_Plains_National_Park,_Sri_Lanka.jpg', description: 'Crisp upland camping sector surrounded by endemic cloud-forest flora and deer.' },
+      { id: 'camp-05', name: 'Wewatenna Camping Site', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy', province: 'Central', lat: 7.285, lng: 80.688, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kandy_Sri_Lanka_hills.jpg', description: 'Elevated ridge above Kandy with sweeping views over the Hantana and Knuckles ranges.' },
+      { id: 'camp-06', name: 'Dothalugala Camping Site', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy', province: 'Central', lat: 7.367, lng: 80.761, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg', description: 'Secluded forest-edge camp beneath the iconic rock profile of Dothalugala.' },
+      { id: 'camp-07', name: 'Meemure Nature Camp', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy', province: 'Central', lat: 7.432, lng: 80.842, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Meemure_Sri_Lanka.jpg', description: 'Remote valley camp in one of Sri Lanka’s most isolated traditional mountain villages.' },
+      { id: 'camp-08', name: 'Wangedigala', category: 'camping', categoryLabel: 'Camping Site', district: 'Badulla', province: 'Uva', lat: 6.762, lng: 80.935, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ella_Rock_Sri_Lanka.jpg', description: 'Dramatic cliff-top ridge above Ohiya known for sunrise sea-of-clouds views.' },
+      { id: 'camp-09', name: 'Narangala Mountain', category: 'camping', categoryLabel: 'Camping Site', district: 'Badulla', province: 'Uva', lat: 6.968, lng: 81.024, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Badulla_hills_Sri_Lanka.jpg', description: 'Table-top mountain campsite overlooking Badulla, Namunukula, and surrounding valleys.' },
+      { id: 'camp-10', name: 'Riverston', category: 'camping', categoryLabel: 'Camping Site', district: 'Matale', province: 'Central', lat: 7.529, lng: 80.738, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Riverston_Sri_Lanka.jpg', description: 'Wind-swept northern Knuckles gateway famous for dramatic fog rolling through the gap.' },
+      { id: 'camp-11', name: 'Pitawala Pathana', category: 'camping', categoryLabel: 'Camping Site', district: 'Matale', province: 'Central', lat: 7.536, lng: 80.742, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pitawala_Pathana_Sri_Lanka.jpg', description: 'Mini World’s End grassland plateau with rare wildflowers and sharp escarpment drops.' },
+      { id: 'camp-12', name: 'Sera Ella Camping Area', category: 'camping', categoryLabel: 'Camping Site', district: 'Matale', province: 'Central', lat: 7.552, lng: 80.768, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sera_Ella_falls.jpg', description: 'Wooded camping area near Laggala with access to the terraced Sera Ella cascade.' },
+      { id: 'camp-13', name: 'Yala Safari Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Hambantota', province: 'Southern', lat: 6.366, lng: 81.521, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yala_National_Park_Sri_Lanka.jpg', description: 'Dry-zone scrub and coastal wilderness camping in Sri Lanka’s best-known wildlife reserve.' },
+      { id: 'camp-14', name: 'Wilpattu Safari Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Puttalam', province: 'North Western', lat: 8.452, lng: 80.041, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wilpattu_National_Park.jpg', description: 'Quiet forest-and-villu safari camping in the northwest dry-zone sanctuary.' },
+      { id: 'camp-15', name: 'Udawalawe Safari Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.473, lng: 80.888, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Udawalawe_National_Park_elephants.jpg', description: 'Savanna-edge camping near reservoir plains renowned for large elephant herds.' },
+      { id: 'camp-16', name: 'Gal Oya Camping Area', category: 'camping', categoryLabel: 'Camping Site', district: 'Ampara', province: 'Eastern', lat: 7.211, lng: 81.511, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Senanayake_Samudraya_Gal_Oya.jpg', description: 'Reservoir-side wilderness camping bordering forested islands and Vedda heritage lands.' },
+      { id: 'camp-17', name: 'Kumana Camping Area', category: 'camping', categoryLabel: 'Camping Site', district: 'Ampara', province: 'Eastern', lat: 6.519, lng: 81.698, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kumana_National_Park.jpg', description: 'Coastal lagoon and mangrove camping celebrated for migratory waterbirds.' },
+      { id: 'camp-18', name: 'Belihuloya Camping Area', category: 'camping', categoryLabel: 'Camping Site', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.716, lng: 80.779, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Belihuloya_Sri_Lanka.jpg', description: 'Riverine highland camping along cool mountain streams and pine-shaded banks.' },
+      { id: 'camp-19', name: 'Bambarakanda Camping Area', category: 'camping', categoryLabel: 'Camping Site', district: 'Badulla', province: 'Uva', lat: 6.789, lng: 80.828, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bambarakanda_Falls.jpg', description: 'Pine-grove camping beneath Sri Lanka’s tallest waterfall near Kalupahana.' },
+      { id: 'camp-20', name: 'Kitulgala Riverside Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Kegalle', province: 'Sabaragamuwa', lat: 6.991, lng: 80.415, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kelani_River_Kitulgala.jpg', description: 'Rainforest riverside camping along the Kelani River in a lush adventure hub.' },
+      { id: 'camp-21', name: 'Sinharaja Forest Edge Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.421, lng: 80.462, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sinharaja_Forest_Reserve.jpg', description: 'Biodiversity-rich camping on the fringe of Sri Lanka’s last primary tropical rainforest.' },
+      { id: 'camp-22', name: 'Kalpitiya Beach Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Puttalam', province: 'North Western', lat: 8.235, lng: 79.766, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kalpitiya_beach_Sri_Lanka.jpg', description: 'Sandbar and peninsula beach camping prized for sunsets, dolphins, and coastal breezes.' },
+      { id: 'camp-23', name: 'Sorabora Lake Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Badulla', province: 'Uva', lat: 7.326, lng: 81.148, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahiyangana_tank_Sri_Lanka.jpg', description: 'Ancient tank-side camping near Mahiyangana with tranquil dawn reflections.' },
+      { id: 'camp-24', name: 'Dambulla / Kandalama Nature Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Matale', province: 'Central', lat: 7.878, lng: 80.692, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kandalama_reservoir_Sri_Lanka.jpg', description: 'Woodland camping set beside reservoir waters in the Cultural Triangle.' },
+      { id: 'camp-25', name: 'Panama Beach Camping', category: 'camping', categoryLabel: 'Camping Site', district: 'Ampara', province: 'Eastern', lat: 6.756, lng: 81.816, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arugam_Bay_coast_Sri_Lanka.jpg', description: 'Quiet eastern shoreline camping south of Arugam Bay with unhurried surf.' },
+
+      // ================= CATEGORY 02 — FAMOUS TEMPLES (25) =================
+      { id: 'temp-01', name: 'Ruwanweli Maha Seya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.350, lng: 80.396, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ruwanwelisaya_Stupa.jpg', description: 'Iconic hemispherical stupa founded by King Dutugamunu, a centerpiece of ancient Anuradhapura.' },
+      { id: 'temp-02', name: 'Jaya Sri Maha Bodhi', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.344, lng: 80.397, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jaya_Sri_Maha_Bodhi.jpg', description: 'Sacred fig tree grown from a sapling of the Bodhi tree in India, venerated for over two millennia.' },
+      { id: 'temp-03', name: 'Thuparamaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.356, lng: 80.392, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thuparamaya_dagoba.jpg', description: 'The earliest dagoba built in Sri Lanka after the introduction of Buddhism in the 3rd century BCE.' },
+      { id: 'temp-04', name: 'Abhayagiriya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.372, lng: 80.384, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Abhayagiri_stupa.jpg', description: 'Vast monastic complex and towering brick stupa reflecting Anuradhapura’s scholarly golden age.' },
+      { id: 'temp-05', name: 'Mihintale Rajamaha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.351, lng: 80.506, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mihintale_Sri_Lanka.jpg', description: 'Hilltop sanctuary celebrated as the cradle of Sri Lankan Buddhism, reached by stone stairways.' },
+      { id: 'temp-06', name: 'Gal Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Polonnaruwa', province: 'North Central', lat: 7.959, lng: 81.005, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gal_Vihara_Polonnaruwa.jpg', description: 'Masterpiece rock-cut Buddha statues carved from a single granite outcrop in Polonnaruwa.' },
+      { id: 'temp-07', name: 'Polonnaruwa Vatadage', category: 'temples', categoryLabel: 'Famous Temple', district: 'Polonnaruwa', province: 'North Central', lat: 7.947, lng: 81.002, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Polonnaruwa_Vatadage.jpg', description: 'Circular relic house famed for intricate stone carvings, guardstones, and moonstones.' },
+      { id: 'temp-08', name: 'Dambulla Cave Temple', category: 'temples', categoryLabel: 'Famous Temple', district: 'Matale', province: 'Central', lat: 7.856, lng: 80.649, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Temple_of_Dambulla.jpg', description: 'UNESCO-listed cave sanctuary housing vibrant frescoes and rock-hewn Buddha sculptures.' },
+      { id: 'temp-09', name: 'Temple of the Sacred Tooth Relic', category: 'temples', categoryLabel: 'Famous Temple', district: 'Kandy', province: 'Central', lat: 7.293, lng: 80.641, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_the_Tooth_Kandy_Sri_Lanka.jpg', description: 'Sri Dalada Maligawa beside Kandy Lake, housing the most sacred Buddhist relic in the island.' },
+      { id: 'temp-10', name: 'Nelligala International Buddhist Centre', category: 'temples', categoryLabel: 'Famous Temple', district: 'Kandy', province: 'Central', lat: 7.241, lng: 80.562, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nelligala_temple_Sri_Lanka.jpg', description: 'Hilltop temple near Muruthalawa offering 360-degree views of central Sri Lanka.' },
+      { id: 'temp-11', name: 'Aluvihare Rock Temple', category: 'temples', categoryLabel: 'Famous Temple', district: 'Matale', province: 'Central', lat: 7.507, lng: 80.625, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aluvihare_Rock_Temple.jpg', description: 'Historic cave temple where Theravada Buddhist scriptures were first committed to palm-leaf writing.' },
+      { id: 'temp-12', name: 'Kelaniya Raja Maha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Gampaha', province: 'Western', lat: 6.955, lng: 79.921, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kelaniya_Temple.jpg', description: 'Revered temple on the Kelani River known for 20th-century murals by Solias Mendis.' },
+      { id: 'temp-13', name: 'Gangaramaya Temple', category: 'temples', categoryLabel: 'Famous Temple', district: 'Colombo', province: 'Western', lat: 6.916, lng: 79.856, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gangaramaya_Temple_Colombo.jpg', description: 'Eclectic Colombo temple and museum beside Beira Lake blending Sri Lankan and regional motifs.' },
+      { id: 'temp-14', name: 'Bellanwila Raja Maha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Colombo', province: 'Western', lat: 6.837, lng: 79.914, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bellanwila_Temple.jpg', description: 'Serene suburban temple sanctuary known for its ancient Bodhi tree and annual Esala Perahera.' },
+      { id: 'temp-15', name: 'Muthiyangana Raja Maha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Badulla', province: 'Uva', lat: 6.991, lng: 81.055, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Muthiyangana_Vihara.jpg', description: 'Historic Badulla temple linked to early Buddhist visits and Uva’s living heritage.' },
+      { id: 'temp-16', name: 'Mahiyangana Raja Maha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Badulla', province: 'Uva', lat: 7.331, lng: 81.000, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahiyangana_stupa.jpg', description: 'Ancient bell-shaped stupa beside the Mahaweli River, among the earliest sacred sites.' },
+      { id: 'temp-17', name: 'Tissamaharama Raja Maha Vihara', category: 'temples', categoryLabel: 'Famous Temple', district: 'Hambantota', province: 'Southern', lat: 6.279, lng: 81.287, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tissamaharama_Raja_Maha_Vihara.jpg', description: 'Whitewashed stupa overlooking Tissa Wewa, gateway to Ruhuna’s ancient kingdom.' },
+      { id: 'temp-18', name: 'Somawathi Raja Maha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Polonnaruwa', province: 'North Central', lat: 8.111, lng: 81.224, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Somawathiya_Chaitya.jpg', description: 'Remote forest-ringed stupa along the Mahaweli floodplain in Polonnaruwa District.' },
+      { id: 'temp-19', name: 'Sithulpawwa Raja Maha Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Hambantota', province: 'Southern', lat: 6.425, lng: 81.382, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sithulpawwa.jpg', description: 'Rock-top monastery inside Yala’s border with ancient caves and sweeping dry-zone vistas.' },
+      { id: 'temp-20', name: 'Ridi Viharaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Kurunegala', province: 'North Western', lat: 7.624, lng: 80.493, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ridi_Vihara.jpg', description: 'Silver Temple of Ridiyagama, celebrated for Dutch-era ivory carvings and Kandyan art.' },
+      { id: 'temp-21', name: 'Kiri Vehera', category: 'temples', categoryLabel: 'Famous Temple', district: 'Hambantota', province: 'Southern', lat: 6.418, lng: 81.332, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kirivehera_Kataragama.jpg', description: 'Luminous white dagoba in the sacred town of Kataragama, drawing pilgrims year-round.' },
+      { id: 'temp-22', name: 'Ruhunu Maha Kataragama Devalaya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Monaragala', province: 'Uva', lat: 6.416, lng: 81.333, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kataragama_temple.jpg', description: 'Multi-faith pilgrimage shrine revered by Buddhist, Hindu, and indigenous communities.' },
+      { id: 'temp-23', name: 'Munneswaram Temple', category: 'temples', categoryLabel: 'Famous Temple', district: 'Puttalam', province: 'North Western', lat: 7.581, lng: 79.832, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Munneswaram_temple.jpg', description: 'Historic Hindu temple complex near Chilaw with Dravidian gopurams and festival courtyards.' },
+      { id: 'temp-24', name: 'Nallur Kandaswamy Kovil', category: 'temples', categoryLabel: 'Famous Temple', district: 'Jaffna', province: 'Northern', lat: 9.674, lng: 80.029, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nallur_Kandaswamy_Kovil.jpg', description: 'Landmark Hindu temple in Jaffna known for its golden-topped tower and vibrant festivals.' },
+      { id: 'temp-25', name: 'Koneswaram Temple', category: 'temples', categoryLabel: 'Famous Temple', district: 'Trincomalee', province: 'Eastern', lat: 8.577, lng: 81.245, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Koneswaram_Temple.jpg', description: 'Clifftop sanctuary on Swami Rock overlooking the turquoise bays of Trincomalee.' },
+
+      // ================= CATEGORY 03 — WATERFALLS (25) =================
+      { id: 'fall-01', name: 'Bambarakanda Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Badulla', province: 'Uva', lat: 6.794, lng: 80.822, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bambarakanda_Falls.jpg', description: 'Sri Lanka’s tallest waterfall at 263 meters, plunging through pine-clad hills near Haputale.' },
+      { id: 'fall-02', name: 'Ravana Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Badulla', province: 'Uva', lat: 6.847, lng: 81.055, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ravana_Falls_Ella_Sri_Lanka.jpg', description: 'Accessible cascading waterfall beside the Ella–Wellawaya highway steeped in legend.' },
+      { id: 'fall-03', name: 'Sera Ella', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Matale', province: 'Central', lat: 7.556, lng: 80.772, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sera_Ella_falls.jpg', description: 'Multi-tiered waterfall in the Laggala region with a sheltered grotto behind the curtain.' },
+      { id: 'fall-04', name: 'Bopath Ella', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.724, lng: 80.369, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bopath_Ella.jpg', description: 'Distinctive Bo-leaf-shaped waterfall near Ratnapura surrounded by rubber estates.' },
+      { id: 'fall-05', name: 'Ramboda Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 7.056, lng: 80.698, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ramboda_Falls.jpg', description: 'Twin-stage highland waterfall framed by tea plantations along the Kandy–Nuwara Eliya route.' },
+      { id: 'fall-06', name: 'Diyaluma Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Badulla', province: 'Uva', lat: 6.731, lng: 81.031, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Diyaluma_Falls_Sri_Lanka.jpg', description: 'Second-tallest waterfall in Sri Lanka, famous for its upper infinity-style rock pools.' },
+      { id: 'fall-07', name: 'Dunhinda Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Badulla', province: 'Uva', lat: 7.008, lng: 81.064, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dunhinda_Falls.jpg', description: 'Smoky 64-meter cascade reached via a scenic forest footpath outside Badulla.' },
+      { id: 'fall-08', name: 'St. Clair’s Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.979, lng: 80.648, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/St_Clairs_Falls.jpg', description: 'Broad dual-stepped falls near Talawakelle, often called the Little Niagara of Sri Lanka.' },
+      { id: 'fall-09', name: 'Devon Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.973, lng: 80.625, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Devon_Falls.jpg', description: '97-meter ribbon waterfall rising above emerald tea slopes between Talawakelle and Kotagala.' },
+      { id: 'fall-10', name: 'Aberdeen Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.929, lng: 80.478, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aberdeen_Falls.jpg', description: 'Powerful 98-meter plunge near Ginigathhena set inside a dense jungle gorge.' },
+      { id: 'fall-11', name: 'Laxapana Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.906, lng: 80.517, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Laxapana_Falls.jpg', description: 'Historic 126-meter waterfall on the Maskeliya Oya that powers Sri Lanka’s hydro grid.' },
+      { id: 'fall-12', name: 'Baker’s Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.817, lng: 80.785, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bakers_Falls.jpg', description: 'Montane waterfall inside Horton Plains National Park framed by tussock grass.' },
+      { id: 'fall-13', name: 'Lovers Leap Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.968, lng: 80.787, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lovers_Leap_Falls.jpg', description: 'Compact highland falls above Nuwara Eliya surrounded by tea estates and cool air.' },
+      { id: 'fall-14', name: 'Bomburu Ella', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.962, lng: 80.955, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bomburu_Ella.jpg', description: 'Clustered highland cascade near Welimada and Uva Paranagama.' },
+      { id: 'fall-15', name: 'Dunsinane Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.966, lng: 80.665, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dunsinane_Falls.jpg', description: 'Quiet estate waterfall near Pundaluoya offering peaceful views away from crowds.' },
+      { id: 'fall-16', name: 'Gartmore Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.809, lng: 80.635, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gartmore_Falls.jpg', description: 'Twin-stream waterfall in the Maskeliya valley best seen after highland rains.' },
+      { id: 'fall-17', name: 'Kitulgala / Aberdeen Area Waterfalls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Kegalle', province: 'Sabaragamuwa', lat: 6.985, lng: 80.428, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kelani_River_Kitulgala.jpg', description: 'Rainforest tributary cascades and rock pools around the Kelani River basin.' },
+      { id: 'fall-18', name: 'Kirindi Ella', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.662, lng: 80.525, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kirindi_Ella.jpg', description: '116-meter waterfall near Pelmadulla dropping into lush Sabaragamuwa greenery.' },
+      { id: 'fall-19', name: 'Pahanthudawa Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.652, lng: 80.629, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pahanthudawa_Falls.jpg', description: 'Lamp-shaped waterfall along the Walawe River near Balangoda.' },
+      { id: 'fall-20', name: 'Handapan Ella Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.727, lng: 80.708, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Handapan_Ella.jpg', description: 'Scenic highland waterfall near Belihuloya reached by a gentle village walk.' },
+      { id: 'fall-21', name: 'Alupola Ella', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.737, lng: 80.684, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Alupola_Ella.jpg', description: 'Multi-stepped cascade along the Belihuloya corridor surrounded by forest.' },
+      { id: 'fall-22', name: 'Duwili Ella', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Matale', province: 'Central', lat: 7.479, lng: 80.761, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Duwili_Ella.jpg', description: 'Mist-shrouded waterfall in the Knuckles foothills named for its fine spray.' },
+      { id: 'fall-23', name: 'Huluganga Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Kandy', province: 'Central', lat: 7.361, lng: 80.742, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Huluganga_Falls.jpg', description: 'Picturesque cascade near Panwila along the scenic route toward Knuckles.' },
+      { id: 'fall-24', name: 'Elgin Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Nuwara Eliya', province: 'Central', lat: 6.943, lng: 80.715, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Elgin_Falls.jpg', description: 'Broad 25-meter falls on the Agra Oya set across from Ambewela’s pastures.' },
+      { id: 'fall-25', name: 'Rawana Ella (Kuruwita Area)', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Ratnapura', province: 'Sabaragamuwa', lat: 6.798, lng: 80.376, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bopath_Ella.jpg', description: 'Forest-framed waterfall near Kuruwita along the historic Sinharaja-Ratnapura foothills.' }
+    ];
+
+    // Persist full catalog for destination-details.html & map.html
+    localStorage.setItem('lanka360_destinations_v1', JSON.stringify(DESTINATIONS));
+
+    function getSavedIds() {
+      try { return JSON.parse(localStorage.getItem('lanka360_saved') || '[]'); }
+      catch { return []; }
+    }
+
+    function updateSavedCount() {
+      document.getElementById('savedCount').textContent = getSavedIds().length;
+    }
+
+    function toggleSave(id, btn) {
+      let saved = getSavedIds();
+      if (saved.includes(id)) {
+        saved = saved.filter(item => item !== id);
+        btn.classList.remove('saved');
+      } else {
+        saved.push(id);
+        btn.classList.add('saved');
+      }
+      localStorage.setItem('lanka360_saved', JSON.stringify(saved));
+      updateSavedCount();
+      if (activeTab === 'saved') renderDestinations();
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const districtSelect = document.getElementById('districtSelect');
+    const provinceSelect = document.getElementById('provinceSelect');
+    const grid = document.getElementById('destinationsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+    let activeTab = 'all';
+
+    function populateFacets() {
+      const districts = [...new Set(DESTINATIONS.map(d => d.district))].sort();
+      const provinces = [...new Set(DESTINATIONS.map(d => d.province))].sort();
+      districtSelect.innerHTML = '<option value="all">All Districts</option>' + districts.map(d => `<option value="${d}">${d}</option>`).join('');
+      provinceSelect.innerHTML = '<option value="all">All Provinces</option>' + provinces.map(p => `<option value="${p}">${p}</option>`).join('');
+    }
+
+    function renderDestinations() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      const dist = districtSelect.value;
+      const prov = provinceSelect.value;
+      const savedIds = getSavedIds();
+
+      const filtered = DESTINATIONS.filter(d => {
+        if (activeTab === 'saved' && !savedIds.includes(d.id)) return false;
+        if (cat !== 'all' && d.category !== cat) return false;
+        if (dist !== 'all' && d.district !== dist) return false;
+        if (prov !== 'all' && d.province !== prov) return false;
+        if (q) {
+          const hay = `${d.name} ${d.district} ${d.province} ${d.categoryLabel} ${d.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} of ${DESTINATIONS.length} destinations`;
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyState.classList.add('visible');
+        return;
+      }
+
+      emptyState.classList.remove('visible');
+      grid.innerHTML = filtered.map(d => {
+        const isSaved = savedIds.includes(d.id);
+        return `
+          <article class="dest-card">
+            <div class="dest-img-wrap">
+              <a href="destination-details.html?id=${d.id}">
+                <img src="${d.image}" alt="${d.name}" loading="lazy" onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg'" />
+              </a>
+              <button class="save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${d.id}', this)" aria-label="Save ${d.name}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="dest-body">
+              <span class="dest-cat">${d.categoryLabel}</span>
+              <h2 class="dest-name"><a href="destination-details.html?id=${d.id}">${d.name}</a></h2>
+              <p class="dest-loc">${d.district} District &middot; ${d.province} Province</p>
+              <p class="dest-desc">${d.description}</p>
+              <div class="dest-footer">
+                <a href="destination-details.html?id=${d.id}" class="details-link">View Details &rsaquo;</a>
+                <a href="map.html?focus=${d.id}" class="map-mini-link">Locate on Map</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetFilters() {
+      searchInput.value = '';
+      categorySelect.value = 'all';
+      districtSelect.value = 'all';
+      provinceSelect.value = 'all';
+      activeTab = 'all';
+      document.querySelectorAll('.tab-pill').forEach(t => t.classList.toggle('active', t.dataset.cat === 'all'));
+      renderDestinations();
+    }
+
+    // URL Query Support
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('search')) searchInput.value = params.get('search');
+    if (params.get('category')) {
+      categorySelect.value = params.get('category');
+      activeTab = params.get('category');
+    }
+    if (params.get('saved') === 'true') activeTab = 'saved';
+
+    document.querySelectorAll('.tab-pill').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.cat === activeTab);
+      tab.addEventListener('click', () => {
+        activeTab = tab.dataset.cat;
+        if (activeTab === 'camping' || activeTab === 'temples' || activeTab === 'waterfalls') {
+          categorySelect.value = activeTab;
+        } else {
+          categorySelect.value = 'all';
+        }
+        document.querySelectorAll('.tab-pill').forEach(t => t.classList.toggle('active', t.dataset.cat === activeTab));
+        renderDestinations();
+      });
+    });
+
+    [searchInput, categorySelect, districtSelect, provinceSelect].forEach(el => {
+      el.addEventListener('input', renderDestinations);
+      el.addEventListener('change', renderDestinations);
+    });
+    document.getElementById('clearFiltersBtn').addEventListener('click', resetFilters);
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    populateFacets();
+    updateSavedCount();
+    renderDestinations();
+  </script>
+</body>
+</html>

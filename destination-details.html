@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Details — LANKA360</title>
+  <meta name="description" content="Detailed route notes, coordinates, photography, safety advice, and map for LANKA360 destinations." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    :root {
+      --bg-dark: #0e1512;
+      --bg-forest: #14201b;
+      --bg-ivory: #f6f3ed;
+      --bg-surface: #ffffff;
+      --text-light: #f4f2ec;
+      --text-light-muted: rgba(244, 242, 236, 0.78);
+      --text-dark: #1a211d;
+      --text-muted: #5a635d;
+      --accent-gold: #c6a76c;
+      --accent-burgundy: #6c4352;
+      --border-subtle: rgba(26, 33, 29, 0.14);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container-max: 1320px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-ivory);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 21, 18, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--text-light);
+      padding: 1.05rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand-logo { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; letter-spacing: 0.08em; }
+    .brand-logo span { font-size: 1.15rem; color: var(--accent-gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1.2rem, 2.6vw, 2.5rem); list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; border-bottom-color: var(--accent-gold); }
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      color: var(--text-light);
+    }
+    .saved-count {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-size: 0.6rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+    .mobile-toggle { display: none; flex-direction: column; gap: 5px; width: 26px; background: none; border: none; cursor: pointer; }
+    .mobile-toggle span { display: block; width: 100%; height: 1px; background: var(--text-light); }
+
+    /* Hero */
+    .detail-hero {
+      position: relative;
+      min-height: 68vh;
+      display: flex;
+      align-items: flex-end;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow: hidden;
+    }
+    .detail-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .detail-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,21,18,0.28) 0%, rgba(14,21,18,0.88) 100%);
+    }
+    .detail-hero-inner { position: relative; z-index: 2; padding: 4.5rem 0 3.25rem; width: 100%; }
+    .breadcrumb { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-light-muted); margin-bottom: 1rem; }
+    .breadcrumb a:hover { color: var(--accent-gold); }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-bottom: 0.45rem; }
+    .detail-title { font-family: var(--font-serif); font-size: clamp(2.6rem, 5.8vw, 4.6rem); font-weight: 400; line-height: 1.05; margin-bottom: 0.75rem; }
+    .detail-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: 0.82rem; color: var(--text-light-muted); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; }
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary { background: var(--accent-gold); color: var(--bg-dark); font-weight: 600; border: 1px solid var(--accent-gold); }
+    .btn-outline { background: rgba(14,21,18,0.55); color: var(--text-light); border: 1px solid rgba(244,242,236,0.45); }
+    .btn-outline.saved { background: var(--accent-burgundy); border-color: var(--accent-burgundy); }
+
+    /* Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      padding: 3.75rem 0;
+      align-items: start;
+    }
+    .block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      margin-bottom: 1.75rem;
+    }
+    .block h2 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin-bottom: 0.9rem; }
+    .block p { font-size: 0.92rem; color: var(--text-muted); font-weight: 300; margin-bottom: 0.9rem; }
+    .block p:last-child { margin-bottom: 0; }
+
+    .list-clean { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem 1.25rem; }
+    .list-clean li {
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      padding-left: 1.1rem;
+      position: relative;
+    }
+    .list-clean li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    /* Fact Card */
+    .fact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .fact-card h3 { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; margin-bottom: 1.25rem; }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.68rem; }
+    .fact-value { font-weight: 500; text-align: right; color: var(--text-dark); }
+
+    /* Map */
+    #detailMap {
+      width: 100%;
+      height: 330px;
+      border: 1px solid var(--border-subtle);
+      background: #dfe5e0;
+      margin-bottom: 1rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1b2520;
+      cursor: pointer;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* Nearby */
+    .nearby-section { padding: 0 0 5rem; }
+    .nearby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+    .nearby-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .nearby-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .nearby-body { padding: 1.15rem 1.25rem; }
+    .nearby-body h4 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .nearby-body p { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(14, 21, 18, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 85vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; color: var(--text-light); background: none; border: none; cursor: pointer; }
+
+    /* Footer */
+    .site-footer { background: var(--bg-dark); color: var(--text-light); padding: 3rem 0 2rem; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.74rem; color: rgba(244,242,236,0.65); }
+
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .nearby-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .mobile-toggle { display: flex; z-index: 120; }
+      .list-clean, .gallery-grid, .nearby-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">LANKA<span>360</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html" class="active">Destinations</a></li>
+          <li><a href="map.html">Interactive Map</a></li>
+          <li><a href="travel-guide.html">Travel Guide</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="destinations.html?saved=true" class="icon-btn" aria-label="Saved destinations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="saved-count" id="savedCount">0</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="detail-hero">
+    <img id="heroImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg" alt="Destination hero" />
+    <div class="container detail-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="destinations.html">Destinations</a> / <span id="crumbName">Loading...</span>
+      </div>
+      <span class="eyebrow" id="heroCategory">Destination</span>
+      <h1 class="detail-title" id="heroTitle">Loading Destination...</h1>
+      <div class="detail-meta-row">
+        <span id="heroLocation">Sri Lanka</span>
+        <span id="heroCoords"></span>
+      </div>
+      <div class="hero-actions">
+        <a id="gmapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener" class="btn-primary">Google Maps Directions</a>
+        <a id="mapPageBtn" href="map.html" class="btn-outline">View on LANKA360 Map</a>
+        <button id="saveBtn" class="btn-outline">Save Destination</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-grid">
+    <div>
+      <section class="block">
+        <span class="eyebrow">Overview</span>
+        <h2>Introduction &amp; Story</h2>
+        <p id="introText"></p>
+        <p id="detailText"></p>
+      </section>
+
+      <section class="block">
+        <span class="eyebrow">Getting There</span>
+        <h2>How to Reach &amp; Transport</h2>
+        <p id="reachText"></p>
+        <p id="transportText"></p>
+      </section>
+
+      <section class="block">
+        <span class="eyebrow">Highlights</span>
+        <h2>Activities &amp; Main Attractions</h2>
+        <ul class="list-clean" id="activitiesList"></ul>
+      </section>
+
+      <section class="block">
+        <span class="eyebrow">Responsible Travel</span>
+        <h2>Safety &amp; Etiquette</h2>
+        <p id="safetyText"></p>
+      </section>
+
+      <section class="block">
+        <span class="eyebrow">Visual Journal</span>
+        <h2>Photo Gallery</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="fact-card">
+        <h3>Quick Facts</h3>
+        <div class="fact-row"><span class="fact-label">Category</span><span class="fact-value" id="factCategory">—</span></div>
+        <div class="fact-row"><span class="fact-label">District</span><span class="fact-value" id="factDistrict">—</span></div>
+        <div class="fact-row"><span class="fact-label">Province</span><span class="fact-value" id="factProvince">—</span></div>
+        <div class="fact-row"><span class="fact-label">From Colombo</span><span class="fact-value" id="factDistance">—</span></div>
+        <div class="fact-row"><span class="fact-label">Best Season</span><span class="fact-value" id="factSeason">—</span></div>
+        <div class="fact-row"><span class="fact-label">Entrance / Permits</span><span class="fact-value" id="factFees">—</span></div>
+      </div>
+
+      <div class="fact-card">
+        <h3>Location Map</h3>
+        <div id="detailMap"></div>
+        <p style="font-size:0.78rem; color:var(--text-muted);" id="mapCaption">OpenStreetMap coordinates for route planning.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="container nearby-section">
+    <span class="eyebrow">Continue Exploring</span>
+    <h2 style="font-family:var(--font-serif); font-size:2.25rem; font-weight:400;">Nearby Destinations</h2>
+    <div class="nearby-grid" id="nearbyGrid"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded destination photograph" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 LANKA360 — Discover Every Side of Sri Lanka.</span>
+      <span><a href="destinations.html">All 75 Destinations</a> &middot; <a href="map.html">Map</a> &middot; <a href="travel-guide.html">Travel Guide</a></span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const FALLBACK_CATALOG = [
+      { id: 'camp-01', name: 'Knuckles Mountain Range', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy / Matale', province: 'Central', lat: 7.454, lng: 80.785, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg', description: 'Cloud-forest wilderness ridges offering quiet highland camps and misty panoramic viewpoints.' },
+      { id: 'temp-01', name: 'Ruwanweli Maha Seya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.350, lng: 80.396, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ruwanwelisaya_Stupa.jpg', description: 'Iconic hemispherical stupa founded by King Dutugamunu, a centerpiece of ancient Anuradhapura.' },
+      { id: 'fall-06', name: 'Diyaluma Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Badulla', province: 'Uva', lat: 6.731, lng: 81.031, image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Diyaluma_Falls_Sri_Lanka.jpg', description: 'Second-tallest waterfall in Sri Lanka, famous for its upper infinity-style rock pools.' }
+    ];
+
+    function loadCatalog() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('lanka360_destinations_v1') || '[]');
+        return stored.length ? stored : FALLBACK_CATALOG;
+      } catch {
+        return FALLBACK_CATALOG;
+      }
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function getSavedIds() {
+      try { return JSON.parse(localStorage.getItem('lanka360_saved') || '[]'); }
+      catch { return []; }
+    }
+
+    function updateSavedCount() {
+      document.getElementById('savedCount').textContent = getSavedIds().length;
+    }
+
+    const catalog = loadCatalog();
+    const params = new URLSearchParams(window.location.search);
+    const destId = params.get('id') || 'camp-01';
+    const dest = catalog.find(d => d.id === destId) || catalog[0];
+
+    document.title = `${dest.name} — LANKA360`;
+    document.getElementById('crumbName').textContent = dest.name;
+    document.getElementById('heroCategory').textContent = dest.categoryLabel;
+    document.getElementById('heroTitle').textContent = dest.name;
+    document.getElementById('heroLocation').textContent = `${dest.district} District · ${dest.province} Province`;
+    document.getElementById('heroCoords').textContent = `${dest.lat.toFixed(3)}° N, ${dest.lng.toFixed(3)}° E`;
+
+    const heroImg = document.getElementById('heroImg');
+    heroImg.src = dest.image;
+    heroImg.alt = dest.name;
+    heroImg.onerror = () => { heroImg.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg'; };
+
+    const straightKm = haversineKm(6.9271, 79.8612, dest.lat, dest.lng);
+    const estRoadKm = Math.round(straightKm * 1.32);
+
+    // Category-tailored editorial profiles
+    const profiles = {
+      camping: {
+        detail: `${dest.name} sits within ${dest.district} District (${dest.province} Province), offering a grounded outdoor setting shaped by local terrain, night-sky clarity, and seasonal breezes.`,
+        reach: `Approach via regional highways toward ${dest.district}, followed by local rural or forestry access roads. Confirm ground clearance and campsite access rules before departure.`,
+        transport: `Long-distance SLTB buses and rail links serve nearby town hubs; final transfer to the campsite typically requires a hired van, 4x4 vehicle, or guided trek.`,
+        activities: ['Sunrise ridge & valley viewing', 'Guided nature walks', 'Campfire meal planning (where permitted)', 'Astrophotography in clear skies'],
+        safety: 'Pack warm layers for highland nights, carry ample potable water, observe wildlife buffers, and pack out all waste (Leave No Trace).',
+        season: 'Feb–Apr & Jul–Sep (varies by monsoon)',
+        fees: 'Park / forestry permits may apply'
+      },
+      temples: {
+        detail: `${dest.name} is an enduring landmark of Sri Lankan heritage in ${dest.district} District (${dest.province} Province), reflecting centuries of architecture, devotion, and craftsmanship.`,
+        reach: `Well-connected by main arterial roads and regional rail/bus corridors serving ${dest.district}. Expect pedestrian courtyard zones near the main shrine.`,
+        transport: `Accessible via intercity buses, trains to nearby junctions, and short tuk-tuk rides to the temple entrance.`,
+        activities: ['Evening or morning puja observation', 'Stupa & mural appreciation', 'Quiet courtyard reflection', 'Heritage photography (respecting restrictions)'],
+        safety: 'Dress modestly covering shoulders and knees, remove footwear before sacred precincts, and keep voices low during ceremonies.',
+        season: 'Year-round (early morning / dusk ideal)',
+        fees: 'Varies; some sites free or ticketed'
+      },
+      waterfalls: {
+        detail: `${dest.name} drops across ${dest.district} District (${dest.province} Province), creating shifting mist, basalt ledges, and cool microclimates along its gorge.`,
+        reach: `Reachable from ${dest.district} road corridors via short signposted lanes or scenic footpaths. Trail footing can be damp after rain.`,
+        transport: `Travel by regional bus to the nearest town, then continue by local tuk-tuk or short walk depending on trailhead distance.`,
+        activities: ['Cascade viewpoint photography', 'Short gorge & estate trails', 'Birdwatching along riparian edges', 'Picnic stops away from slip zones'],
+        safety: 'Never climb wet cliff edges or enter fast-moving plunge pools; flash floods can occur even when skies above you look clear.',
+        season: 'Post-monsoon & shoulder months',
+        fees: 'Generally free; local guides optional'
+      }
+    };
+
+    const p = profiles[dest.category] || profiles.camping;
+    document.getElementById('introText').textContent = dest.description;
+    document.getElementById('detailText').textContent = p.detail;
+    document.getElementById('reachText').textContent = p.reach;
+    document.getElementById('transportText').textContent = p.transport;
+    document.getElementById('safetyText').textContent = p.safety;
+    document.getElementById('activitiesList').innerHTML = p.activities.map(a => `<li>${a}</li>`).join('');
+
+    document.getElementById('factCategory').textContent = dest.categoryLabel;
+    document.getElementById('factDistrict').textContent = dest.district;
+    document.getElementById('factProvince').textContent = dest.province;
+    document.getElementById('factDistance').textContent = `~${estRoadKm} km est. road (${straightKm} km straight)`;
+    document.getElementById('factSeason').textContent = p.season;
+    document.getElementById('factFees').textContent = p.fees;
+
+    document.getElementById('gmapsBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${dest.lat},${dest.lng}`;
+    document.getElementById('mapPageBtn').href = `map.html?focus=${dest.id}`;
+
+    // Save button
+    const saveBtn = document.getElementById('saveBtn');
+    function syncSaveBtn() {
+      const saved = getSavedIds().includes(dest.id);
+      saveBtn.textContent = saved ? 'Saved in Favorites' : 'Save Destination';
+      saveBtn.classList.toggle('saved', saved);
+    }
+    saveBtn.addEventListener('click', () => {
+      let saved = getSavedIds();
+      saved = saved.includes(dest.id) ? saved.filter(id => id !== dest.id) : [...saved, dest.id];
+      localStorage.setItem('lanka360_saved', JSON.stringify(saved));
+      updateSavedCount();
+      syncSaveBtn();
+    });
+    syncSaveBtn();
+    updateSavedCount();
+
+    // Gallery
+    const galleryImages = [dest.image, ...catalog.filter(d => d.category === dest.category && d.id !== dest.id).slice(0, 2).map(d => d.image)];
+    const galleryGrid = document.getElementById('galleryGrid');
+    galleryGrid.innerHTML = galleryImages.map((src, i) => `
+      <div class="gallery-item" onclick="openLightbox('${src}')">
+        <img src="${src}" alt="${dest.name} view ${i + 1}" loading="lazy" onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg'" />
+      </div>
+    `).join('');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add('open'); }
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    // Nearby
+    const nearby = catalog
+      .filter(d => d.id !== dest.id)
+      .sort((a, b) => haversineKm(dest.lat, dest.lng, a.lat, a.lng) - haversineKm(dest.lat, dest.lng, b.lat, b.lng))
+      .slice(0, 3);
+    document.getElementById('nearbyGrid').innerHTML = nearby.map(n => `
+      <a href="destination-details.html?id=${n.id}" class="nearby-card">
+        <img src="${n.image}" alt="${n.name}" loading="lazy" onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Knuckles_Mountain_Range_Sri_Lanka.jpg'" />
+        <div class="nearby-body">
+          <span class="eyebrow" style="margin-bottom:0.2rem;">${n.categoryLabel}</span>
+          <h4>${n.name}</h4>
+          <p>${n.district} · ~${haversineKm(dest.lat, dest.lng, n.lat, n.lng)} km away</p>
+        </div>
+      </a>
+    `).join('');
+
+    // Leaflet Map
+    const map = L.map('detailMap').setView([dest.lat, dest.lng], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    L.circleMarker([dest.lat, dest.lng], {
+      radius: 9,
+      color: '#0e1512',
+      weight: 2,
+      fillColor: '#c6a76c',
+      fillOpacity: 0.95
+    }).addTo(map).bindPopup(`<strong>${dest.name}</strong><br>${dest.district}`).openPopup();
+
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

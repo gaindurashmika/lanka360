@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Guide — LANKA360</title>
+  <meta name="description" content="Seasons, weather, transportation, etiquette, responsible tourism, and safety guidelines for exploring Sri Lanka." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0e1512;
+      --bg-forest: #14201b;
+      --bg-ivory: #f6f3ed;
+      --bg-surface: #ffffff;
+      --text-light: #f4f2ec;
+      --text-light-muted: rgba(244, 242, 236, 0.78);
+      --text-dark: #1a211d;
+      --text-muted: #5a635d;
+      --accent-gold: #c6a76c;
+      --border-subtle: rgba(26, 33, 29, 0.14);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container-max: 1320px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-ivory);
+      color: var(--text-dark);
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 21, 18, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--text-light);
+      padding: 1.05rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand-logo { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; letter-spacing: 0.08em; }
+    .brand-logo span { font-size: 1.15rem; color: var(--accent-gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1.2rem, 2.6vw, 2.5rem); list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; border-bottom-color: var(--accent-gold); }
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      color: var(--text-light);
+    }
+    .saved-count {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-size: 0.6rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+    .mobile-toggle { display: none; flex-direction: column; gap: 5px; width: 26px; background: none; border: none; cursor: pointer; }
+    .mobile-toggle span { display: block; width: 100%; height: 1px; background: var(--text-light); }
+
+    /* Hero */
+    .guide-hero {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 5.5rem 0 4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-gold); display: block; margin-bottom: 0.6rem; }
+    .guide-title { font-family: var(--font-serif); font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 400; line-height: 1.06; margin-bottom: 0.85rem; }
+    .guide-sub { max-width: 640px; font-size: 0.94rem; color: var(--text-light-muted); font-weight: 300; }
+
+    /* Anchor Index */
+    .toc-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+    }
+    .toc-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; list-style: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .toc-links a { color: var(--text-muted); }
+    .toc-links a:hover { color: var(--text-dark); text-decoration: underline; }
+
+    /* Content */
+    .guide-section { padding: 4rem 0; border-bottom: 1px solid var(--border-subtle); }
+    .guide-section h2 { font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 400; margin-bottom: 0.85rem; }
+    .guide-section p.lead { max-width: 740px; color: var(--text-muted); font-size: 0.92rem; font-weight: 300; margin-bottom: 2rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .guide-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 1.85rem;
+    }
+    .guide-card h3 { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400; margin-bottom: 0.65rem; }
+    .guide-card p { font-size: 0.86rem; color: var(--text-muted); font-weight: 300; margin-bottom: 0.75rem; }
+    .guide-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.48rem; font-size: 0.84rem; color: var(--text-dark); }
+    .guide-card li::before { content: '— '; color: var(--accent-gold); }
+
+    /* Footer */
+    .site-footer { background: var(--bg-dark); color: var(--text-light); padding: 3rem 0 2rem; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.74rem; color: rgba(244,242,236,0.65); }
+
+    @media (max-width: 960px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .mobile-toggle { display: flex; z-index: 120; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">LANKA<span>360</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="map.html">Interactive Map</a></li>
+          <li><a href="travel-guide.html" class="active">Travel Guide</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="destinations.html?saved=true" class="icon-btn" aria-label="Saved destinations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="saved-count" id="savedCount">0</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="guide-hero">
+    <div class="container">
+      <span class="eyebrow">Field Manual</span>
+      <h1 class="guide-title">Sri Lanka Travel Guide</h1>
+      <p class="guide-sub">Practical guidance on monsoons, mountain transport, cultural etiquette, responsible camping, waterfall safety, and sacred temple visits.</p>
+    </div>
+  </section>
+
+  <div class="toc-bar">
+    <div class="container">
+      <ul class="toc-links">
+        <li><a href="#seasons">Seasons &amp; Weather</a></li>
+        <li><a href="#transport">Transportation</a></li>
+        <li><a href="#etiquette">Etiquette &amp; Ethics</a></li>
+        <li><a href="#safety">Safety Standards</a></li>
+        <li><a href="#tips">Essential Tips</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="seasons" class="guide-section">
+    <div class="container">
+      <span class="eyebrow">Climate</span>
+      <h2>Best Time to Visit &amp; Monsoon Patterns</h2>
+      <p class="lead">Sri Lanka’s compact geography experiences overlapping monsoon regimes, meaning there is always a dry coast or clear ridge—provided you plan by region.</p>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <h3>West, South &amp; Highlands</h3>
+          <p>Best roughly from December to March, with shoulder windows in April.</p>
+          <ul>
+            <li>Southwest monsoon brings heavy rain between May and September</li>
+            <li>Mist and cool nights peak in Nuwara Eliya and Horton Plains</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>East &amp; Cultural Triangle</h3>
+          <p>Best roughly from May to September for drier skies and wildlife access.</p>
+          <ul>
+            <li>Northeast monsoon peaks from November to January</li>
+            <li>Early mornings are essential for Anuradhapura and Polonnaruwa</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Waterfalls &amp; Cascades</h3>
+          <p>Flow is fullest shortly after rains; visibility is clearest in drier spells.</p>
+          <ul>
+            <li>Avoid slippery rock ledges during active storms</li>
+            <li>Check local trail conditions before remote hikes</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="transport" class="guide-section">
+    <div class="container">
+      <span class="eyebrow">Movement</span>
+      <h2>Transportation &amp; Preparation</h2>
+      <p class="lead">Combining rail corridors, intercity buses, and local transfers lets you reach both major heritage cities and quiet trailheads.</p>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <h3>Trains &amp; Buses</h3>
+          <p>Affordable nationwide networks linking Colombo, Kandy, Ella, and regional hubs.</p>
+          <ul>
+            <li>Book scenic hill-country seats early when available</li>
+            <li>Carry small-denomination cash for local buses</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Road &amp; Final Mile</h3>
+          <p>Mountain hairpins and estate tracks take longer than straight-line distances suggest.</p>
+          <ul>
+            <li>Start highland drives early to avoid evening fog</li>
+            <li>Confirm 4x4 or guide support for Knuckles &amp; forest camps</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Packing Essentials</h3>
+          <p>Layering matters more than heavy luggage across shifting elevations.</p>
+          <ul>
+            <li>Rain shell, grip footwear, headlamp, and refillable bottles</li>
+            <li>Leech socks for wet rainforest trails (Sinharaja, Kitulgala)</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="etiquette" class="guide-section">
+    <div class="container">
+      <span class="eyebrow">Respect</span>
+      <h2>Cultural Etiquette &amp; Responsible Tourism</h2>
+      <p class="lead">Many of Sri Lanka’s finest viewpoints sit inside living religious compounds, village watersheds, or protected habitats.</p>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <h3>Temple Visiting Etiquette</h3>
+          <p>Sacred spaces expect calm posture and modest attire.</p>
+          <ul>
+            <li>Cover shoulders and knees; remove shoes and hats before shrines</li>
+            <li>Never pose with your back to Buddha statues; ask before photographing monks</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Responsible Tourism</h3>
+          <p>Leave landscapes quieter and cleaner than you arrived.</p>
+          <ul>
+            <li>Pack out all wrappers, batteries, and camping waste</li>
+            <li>Support licensed local guides and community homestays</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Wildlife Boundaries</h3>
+          <p>Observe animals from a respectful distance without feeding.</p>
+          <ul>
+            <li>Keep food sealed in safari and forest camping zones</li>
+            <li>Follow park ranger instructions at all times</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety" class="guide-section">
+    <div class="container">
+      <span class="eyebrow">Precautions</span>
+      <h2>Camping &amp; Waterfall Safety</h2>
+      <p class="lead">Natural beauty carries real environmental hazards—especially around sudden rain, cold ridges, and unguarded drops.</p>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <h3>Camping Safety</h3>
+          <p>Prepare for temperature drops and shifting weather.</p>
+          <ul>
+            <li>Pitch tents on elevated, well-drained ground away from gullies</li>
+            <li>Verify permit rules for national parks and forest reserves</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Waterfall Safety</h3>
+          <p>Wet basalt and hidden currents are the leading cause of accidents.</p>
+          <ul>
+            <li>Do not cross safety barriers or stand near lip edges</li>
+            <li>Exit water immediately if upstream skies darken or water turns muddy</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Communications</h3>
+          <p>Signal drops quickly inside gorges and cloud forests.</p>
+          <ul>
+            <li>Download offline maps and share your route before departing</li>
+            <li>Carry a power bank and basic first-aid kit</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips" class="guide-section" style="border-bottom:none;">
+    <div class="container">
+      <span class="eyebrow">Checklist</span>
+      <h2>Essential Travel Tips</h2>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <h3>Start at Dawn</h3>
+          <p>Light is clearest, crowds are thinner, and wildlife is most active in the first two hours after sunrise.</p>
+        </article>
+        <article class="guide-card">
+          <h3>Pace Your Regions</h3>
+          <p>Group nearby districts—such as Kandy, Matale, and Knuckles, or Badulla and Ella—to minimize transit fatigue.</p>
+        </article>
+        <article class="guide-card">
+          <h3>Save Your Shortlist</h3>
+          <p>Use the heart icon on <a href="destinations.html" style="text-decoration:underline;">Destinations</a> to keep your personal trip list in browser storage.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 LANKA360 — Discover Every Side of Sri Lanka.</span>
+      <span><a href="index.html">Home</a> &middot; <a href="destinations.html">Destinations</a> &middot; <a href="map.html">Map</a> &middot; <a href="about.html">About</a></span>
+    </div>
+  </footer>
+
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('lanka360_saved') || '[]');
+      document.getElementById('savedCount').textContent = saved.length;
+    } catch {}
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

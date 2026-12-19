@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Map — LANKA360</title>
+  <meta name="description" content="Explore all 75 LANKA360 destinations across Sri Lanka on an interactive Leaflet and OpenStreetMap atlas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    :root {
+      --bg-dark: #0e1512;
+      --bg-ivory: #f6f3ed;
+      --bg-surface: #ffffff;
+      --text-light: #f4f2ec;
+      --text-dark: #1a211d;
+      --text-muted: #5a635d;
+      --accent-gold: #c6a76c;
+      --accent-camping: #2f6f4e;
+      --accent-temple: #c6a76c;
+      --accent-waterfall: #3b7ea1;
+      --border-subtle: rgba(26, 33, 29, 0.14);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-dark);
+      color: var(--text-light);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    /* Header */
+    .site-header {
+      background: rgba(14, 21, 18, 0.98);
+      padding: 0.95rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      z-index: 200;
+    }
+    .brand-logo { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 500; letter-spacing: 0.08em; }
+    .brand-logo span { font-size: 1.1rem; color: var(--accent-gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; border-bottom-color: var(--accent-gold); }
+    .mobile-toggle { display: none; flex-direction: column; gap: 5px; width: 24px; background: none; border: none; cursor: pointer; }
+    .mobile-toggle span { display: block; width: 100%; height: 1px; background: var(--text-light); }
+
+    /* Atlas Layout */
+    .atlas-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    .atlas-sidebar {
+      background: var(--bg-ivory);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-subtle);
+      min-height: 0;
+    }
+    .sidebar-top { padding: 1.25rem; border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface); }
+    .sidebar-top h1 { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 400; line-height: 1.1; margin-bottom: 0.35rem; }
+    .sidebar-top p { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .search-box {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-ivory);
+      font-size: 0.8rem;
+      color: var(--text-dark);
+      outline: none;
+      margin-bottom: 0.75rem;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill {
+      padding: 0.38rem 0.7rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pill.active { background: var(--bg-dark); color: var(--text-light); border-color: var(--bg-dark); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-camping { background: var(--accent-camping); }
+    .dot-temples { background: var(--accent-temple); }
+    .dot-waterfalls { background: var(--accent-waterfall); }
+
+    .sidebar-list { flex: 1; overflow-y: auto; padding: 0.6rem; }
+    .list-item {
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .list-item:hover, .list-item.active { background: rgba(198, 167, 108, 0.16); }
+    .list-item-cat { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+    .list-item-name { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; color: var(--text-dark); }
+    .list-item-loc { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Map */
+    .map-wrap { position: relative; width: 100%; height: 100%; }
+    #lankaMap { width: 100%; height: 100%; z-index: 1; }
+
+    .map-legend {
+      position: absolute;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 400;
+      background: rgba(14, 21, 18, 0.92);
+      color: var(--text-light);
+      padding: 0.85rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .legend-row { display: flex; align-items: center; gap: 0.55rem; }
+
+    .popup-card { min-width: 210px; color: var(--text-dark); font-family: var(--font-sans); }
+    .popup-card strong { font-family: var(--font-serif); font-size: 1.25rem; display: block; margin-bottom: 0.15rem; }
+    .popup-card span { font-size: 0.74rem; color: #5a635d; display: block; margin-bottom: 0.55rem; }
+    .popup-card a {
+      display: inline-block;
+      padding: 0.38rem 0.75rem;
+      background: #0e1512;
+      color: #f4f2ec;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      body { height: auto; overflow: auto; }
+      .atlas-shell { grid-template-columns: 1fr; height: auto; }
+      .atlas-sidebar { max-height: 44vh; }
+      .map-wrap { height: 58vh; min-height: 380px; }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+        z-index: 300;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .mobile-toggle { display: flex; z-index: 310; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">LANKA<span>360</span></a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="map.html" class="active">Interactive Map</a></li>
+        <li><a href="travel-guide.html">Travel Guide</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="atlas-shell">
+    <aside class="atlas-sidebar">
+      <div class="sidebar-top">
+        <h1>Island Atlas</h1>
+        <p id="mapCountLabel">75 verified markers across Sri Lanka</p>
+        <input type="search" id="mapSearch" class="search-box" placeholder="Search place, district, or province..." />
+        <div class="filter-pills">
+          <button class="pill active" data-cat="all">All</button>
+          <button class="pill" data-cat="camping"><span class="dot dot-camping"></span>Camping</button>
+          <button class="pill" data-cat="temples"><span class="dot dot-temples"></span>Temples</button>
+          <button class="pill" data-cat="waterfalls"><span class="dot dot-waterfalls"></span>Falls</button>
+        </div>
+      </div>
+      <div class="sidebar-list" id="sidebarList"></div>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="lankaMap"></div>
+      <div class="map-legend">
+        <div class="legend-row"><span class="dot dot-camping"></span> Camping Sites</div>
+        <div class="legend-row"><span class="dot dot-temples"></span> Famous Temples</div>
+        <div class="legend-row"><span class="dot dot-waterfalls"></span> Waterfalls</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const FALLBACK_DATA = [
+      { id: 'camp-01', name: 'Knuckles Mountain Range', category: 'camping', categoryLabel: 'Camping Site', district: 'Kandy / Matale', province: 'Central', lat: 7.454, lng: 80.785 },
+      { id: 'temp-01', name: 'Ruwanweli Maha Seya', category: 'temples', categoryLabel: 'Famous Temple', district: 'Anuradhapura', province: 'North Central', lat: 8.350, lng: 80.396 },
+      { id: 'fall-06', name: 'Diyaluma Falls', category: 'waterfalls', categoryLabel: 'Waterfall', district: 'Badulla', province: 'Uva', lat: 6.731, lng: 81.031 }
+    ];
+
+    function getDestinations() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('lanka360_destinations_v1') || '[]');
+        return stored.length ? stored : FALLBACK_DATA;
+      } catch {
+        return FALLBACK_DATA;
+      }
+    }
+
+    const destinations = getDestinations();
+    const map = L.map('lankaMap').setView([7.8731, 80.7718], 8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const markerLayer = L.layerGroup().addTo(map);
+    const markersById = {};
+    let activeCategory = 'all';
+
+    const styleByCategory = {
+      camping: { color: '#173827', fillColor: '#2f6f4e' },
+      temples: { color: '#5b471b', fillColor: '#c6a76c' },
+      waterfalls: { color: '#1c4257', fillColor: '#3b7ea1' }
+    };
+
+    function renderMapAndList() {
+      const q = document.getElementById('mapSearch').value.trim().toLowerCase();
+      markerLayer.clearLayers();
+
+      const filtered = destinations.filter(d => {
+        if (activeCategory !== 'all' && d.category !== activeCategory) return false;
+        if (q) {
+          const hay = `${d.name} ${d.district} ${d.province} ${d.categoryLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('mapCountLabel').textContent = `${filtered.length} of ${destinations.length} markers visible`;
+
+      const listEl = document.getElementById('sidebarList');
+      listEl.innerHTML = filtered.map(d => `
+        <div class="list-item" data-id="${d.id}" onclick="focusDestination('${d.id}')">
+          <div class="list-item-cat">${d.categoryLabel}</div>
+          <div class="list-item-name">${d.name}</div>
+          <div class="list-item-loc">${d.district} &middot; ${d.province}</div>
+        </div>
+      `).join('');
+
+      filtered.forEach(d => {
+        const st = styleByCategory[d.category] || styleByCategory.camping;
+        const marker = L.circleMarker([d.lat, d.lng], {
+          radius: 7,
+          color: st.color,
+          weight: 2,
+          fillColor: st.fillColor,
+          fillOpacity: 0.92
+        });
+
+        marker.bindPopup(`
+          <div class="popup-card">
+            <strong>${d.name}</strong>
+            <span>${d.categoryLabel} &middot; ${d.district}</span>
+            <a href="destination-details.html?id=${d.id}">Open Details</a>
+          </div>
+        `);
+
+        marker.on('click', () => highlightListItem(d.id));
+        marker.addTo(markerLayer);
+        markersById[d.id] = marker;
+      });
+    }
+
+    function highlightListItem(id) {
+      document.querySelectorAll('.list-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.id === id);
+      });
+    }
+
+    function focusDestination(id) {
+      const dest = destinations.find(d => d.id === id);
+      if (!dest) return;
+      map.setView([dest.lat, dest.lng], 12, { animate: true });
+      const marker = markersById[id];
+      if (marker) marker.openPopup();
+      highlightListItem(id);
+    }
+
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === btn));
+        renderMapAndList();
+      });
+    });
+
+    document.getElementById('mapSearch').addEventListener('input', renderMapAndList);
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    renderMapAndList();
+
+    const focusId = new URLSearchParams(window.location.search).get('focus');
+    if (focusId) {
+      setTimeout(() => focusDestination(focusId), 250);
+    }
+  </script>
+</body>
+</html>
